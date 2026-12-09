@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="何帅的实用工具箱，提供便签、倒计时、单位换算、文本整理和密码生成。">
+    <title>工具箱 · 何帅的主页</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="tools.css">
+    <link rel="icon" href="../picture/home.png" type="image/png">
+    <script src="tools.js" defer></script>
+</head>
+<body>
+    <a href="#main-content" class="skip-link">跳到主要内容</a>
+    <header class="site-header">
+        <div class="container header-inner">
+            <a class="brand" href="../index.html">
+                <span class="brand-mark" aria-hidden="true">✿</span>
+                何帅的主页
+            </a>
+            <nav aria-label="主导航">
+                <ul>
+                    <li><a href="../index.html">主页</a></li>
+                    <li><a href="about.html">关于我</a></li>
+                    <li><a href="game.html">休闲圣地</a></li>
+                    <li><a href="tools.html" aria-current="page">工具箱</a></li>
+                    <li><a href="contact.html">联系方式</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main id="main-content" class="container content-main" tabindex="-1">
+        <div class="page-intro">
+            <h1>工具箱</h1>
+            <p>所有工具都在浏览器内运行。</p>
+        </div>
+        <noscript><p>请启用 JavaScript 使用工具箱。</p></noscript>
+        <div id="toolbox" hidden>
+            <nav class="tool-jump" aria-label="工具导航">
+                <a href="#notes">随手便签</a>
+                <a href="#timer">倒计时</a>
+                <a href="#converter">单位换算</a>
+                <a href="#passwords">密码生成</a>
+                <a href="#text-tools">文本处理</a>
+            </nav>
+            <div class="tool-grid">
+                <section id="notes" class="panel tool-panel" tabindex="-1" aria-labelledby="notes-title">
+                    <h2 id="notes-title"><span class="tool-mark note-mark" aria-hidden="true">✎</span> 随手便签</h2>
+                    <label for="note">记点什么</label>
+                    <textarea id="note" rows="6" placeholder="待办、清单或一个刚想到的点子" aria-describedby="note-status"></textarea>
+                    <div class="tool-actions">
+                        <button type="button" id="note-download" class="button button-secondary" disabled>下载 TXT</button>
+                        <p id="note-status" class="tool-status" role="status"></p>
+                    </div>
+                </section>
+
+                <section id="timer" class="panel tool-panel" tabindex="-1" aria-labelledby="timer-title">
+                    <h2 id="timer-title"><span class="tool-mark timer-mark" aria-hidden="true">◷</span> 倒计时</h2>
+                    <p id="timer-display" class="timer-display" role="timer" aria-label="剩余时间">25:00</p>
+                    <form id="timer-form" class="tool-form">
+                        <div class="tool-row">
+                            <div>
+                                <label for="timer-minutes">分钟</label>
+                                <input id="timer-minutes" type="number" value="25" min="0" max="999" step="1" inputmode="numeric" required>
+                            </div>
+                            <div>
+                                <label for="timer-seconds">秒</label>
+                                <input id="timer-seconds" type="number" value="0" min="0" max="59" step="1" inputmode="numeric" required>
+                            </div>
+                        </div>
+                        <label class="tool-check"><input id="timer-sound" type="checkbox"> 结束时播放提示音</label>
+                        <div class="tool-actions">
+                            <button type="submit" id="timer-toggle" class="button button-primary">开始</button>
+                            <button type="button" id="timer-reset" class="button button-secondary" disabled>重置</button>
+                            <p id="timer-status" class="tool-status" role="status"></p>
+                        </div>
+                        <p class="tool-status timer-help">计时时请保持此页打开。</p>
+                    </form>
+                </section>
+
+                <section id="converter" class="panel tool-panel" tabindex="-1" aria-labelledby="converter-title">
+                    <h2 id="converter-title"><span class="tool-mark unit-mark" aria-hidden="true">⇄</span> 单位换算</h2>
+                    <div class="tool-row">
+                        <div>
+                            <label for="unit-category">类型</label>
+                            <select id="unit-category">
+                                <option value="length">长度</option>
+                                <option value="mass">重量</option>
+                                <option value="temperature">温度</option>
+                                <option value="volume">容量</option>
+                                <option value="data">存储容量</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label for="unit-value">数值</label>
+                            <input id="unit-value" type="number" value="1" step="any" inputmode="decimal">
+                        </div>
+                        <div>
+                            <label for="unit-from">原单位</label>
+                            <select id="unit-from"></select>
+                        </div>
+                        <div>
+                            <label for="unit-to">目标单位</label>
+                            <select id="unit-to"></select>
+                        </div>
+                    </div>
+                    <p class="unit-result"><span>换算结果</span> <output id="unit-result" for="unit-value unit-from unit-to"></output></p>
+                </section>
+
+                <section id="passwords" class="panel tool-panel" tabindex="-1" aria-labelledby="password-title">
+                    <h2 id="password-title"><span class="tool-mark password-mark" aria-hidden="true">✱</span> 密码生成</h2>
+                    <form id="password-form" class="tool-form">
+                        <label for="password-length">长度（8–128 位）</label>
+                        <input id="password-length" type="number" value="18" min="8" max="128" step="1" inputmode="numeric" required>
+                        <fieldset class="tool-options">
+                            <legend>包含字符</legend>
+                            <label class="tool-check"><input type="checkbox" value="lowercase" checked> 小写</label>
+                            <label class="tool-check"><input type="checkbox" value="uppercase" checked> 大写</label>
+                            <label class="tool-check"><input type="checkbox" value="digits" checked> 数字</label>
+                            <label class="tool-check"><input type="checkbox" value="symbols" checked> 符号</label>
+                        </fieldset>
+                        <label for="password-output">生成结果</label>
+                        <input id="password-output" class="password-output" type="text" readonly autocomplete="off" spellcheck="false" placeholder="点击生成密码">
+                        <div class="tool-actions">
+                            <button type="submit" class="button button-primary">生成密码</button>
+                            <button type="button" id="password-copy" class="button button-secondary" disabled>复制密码</button>
+                            <p id="password-status" class="tool-status" role="status"></p>
+                        </div>
+                    </form>
+                </section>
+
+                <section id="text-tools" class="panel tool-panel text-panel" tabindex="-1" aria-labelledby="text-title">
+                    <h2 id="text-title"><span class="tool-mark text-mark" aria-hidden="true">Aa</span> 文本处理</h2>
+                    <div class="tool-row text-fields">
+                        <div>
+                            <label for="text-input">原文</label>
+                            <textarea id="text-input" rows="5" placeholder="在这里输入或粘贴文本"></textarea>
+                            <p id="text-count" class="tool-status">0 个字符 · 0 行</p>
+                        </div>
+                        <div>
+                            <label for="text-output">整理结果</label>
+                            <textarea id="text-output" rows="5" readonly></textarea>
+                            <div class="tool-actions">
+                                <button type="button" id="text-copy" class="button button-secondary" disabled>复制结果</button>
+                                <p id="text-status" class="tool-status" role="status"></p>
+                            </div>
+                        </div>
+                    </div>
+                    <fieldset id="text-options" class="tool-options">
+                        <legend>整理方式</legend>
+                        <label class="tool-check"><input type="checkbox" id="text-trim" checked> 去掉每行首尾空白</label>
+                        <label class="tool-check"><input type="checkbox" id="text-blank" checked> 删除空行</label>
+                        <label class="tool-check"><input type="checkbox" id="text-unique"> 删除重复行</label>
+                    </fieldset>
+                </section>
+            </div>
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container footer-inner">
+            <small>© 2024 何帅</small>
+            <a href="../index.html">返回主页 <span aria-hidden="true">↗</span></a>
+        </div>
+    </footer>
+</body>
+</html>

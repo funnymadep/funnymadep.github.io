@@ -1,0 +1,186 @@
+.tool-jump {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-bottom: 1.25rem;
+}
+
+.tool-jump a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+    padding: 0.35rem 0.85rem;
+    border: 1px solid var(--line);
+    border-radius: 2rem;
+    background: var(--surface);
+    font-size: 0.9rem;
+    font-weight: 650;
+    text-decoration: none;
+}
+
+.tool-jump a:hover {
+    background: var(--accent-light);
+}
+
+.tool-grid, .tool-row {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+}
+
+.tool-panel {
+    scroll-margin-top: 1rem;
+}
+
+.tool-panel h2 {
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+    margin-bottom: 1.15rem;
+}
+
+.tool-mark {
+    display: grid;
+    place-items: center;
+    width: 2.35rem;
+    height: 2.35rem;
+    border-radius: 0.7rem;
+    background: var(--accent-light);
+    color: var(--accent);
+    font-size: 1.25rem;
+}
+
+.note-mark { background: #f4e9ca; color: #674b1c; }
+.unit-mark { background: #e2edf3; color: #315770; }
+.password-mark { background: #efe8f4; color: #664475; }
+.text-mark { background: #f3e6e0; color: #744f40; font-size: 0.9rem; }
+
+.tool-panel label, .tool-options legend {
+    display: block;
+    margin: 0 0 0.35rem;
+    font-size: 0.9rem;
+    font-weight: 650;
+}
+
+.tool-panel select, .tool-panel input:not([type="checkbox"]), .tool-panel textarea {
+    display: block;
+    width: 100%;
+    min-width: 0;
+    min-height: 2.75rem;
+    margin: 0;
+    padding: 0.6rem 0.75rem;
+    border: 1px solid #a2b2a5;
+    border-radius: 0.55rem;
+    font: inherit;
+    color: var(--ink);
+    background: var(--surface);
+}
+
+.tool-panel textarea {
+    resize: vertical;
+}
+
+.tool-panel [readonly], .tool-panel input:disabled {
+    background: var(--paper);
+}
+
+.tool-form {
+    margin: 0;
+}
+
+.tool-options {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 0.9rem;
+    min-width: 0;
+    margin: 0.85rem 0;
+    padding: 0;
+    border: 0;
+}
+
+.tool-panel .tool-check {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    min-height: 2.25rem;
+    margin: 0;
+    font-weight: 500;
+    cursor: pointer;
+}
+
+.tool-check input[type="checkbox"] {
+    width: 1rem;
+    height: 1rem;
+    margin: 0;
+    accent-color: var(--accent);
+}
+
+.tool-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.55rem 0.85rem;
+    margin-top: 0.75rem;
+}
+
+.tool-panel button:disabled {
+    border-color: var(--line);
+    color: var(--muted);
+    background: var(--paper);
+}
+
+.tool-status {
+    color: var(--muted);
+    font-size: 0.875rem;
+}
+
+.tool-status:empty {
+    display: none;
+}
+
+.timer-display, .unit-result {
+    padding: 0.8rem 1rem;
+    border-radius: 0.8rem;
+    background: var(--accent-light);
+    color: var(--accent);
+    font-variant-numeric: tabular-nums;
+    text-align: center;
+}
+
+.timer-display {
+    margin-bottom: 0.8rem;
+    font-size: clamp(2.15rem, 5vw, 3rem);
+    font-weight: 750;
+    line-height: 1.1;
+}
+
+.timer-help, #text-count {
+    margin-top: 0.5rem;
+}
+
+.unit-result {
+    display: grid;
+    gap: 0.2rem;
+    margin-top: 1rem;
+    overflow-wrap: anywhere;
+    font-size: 0.875rem;
+}
+
+.unit-result output {
+    font-size: clamp(1.1rem, 2vw, 1.5rem);
+    font-weight: 700;
+}
+
+.tool-panel .password-output {
+    font-family: ui-monospace, Consolas, monospace;
+}
+
+.text-panel {
+    grid-column: 1 / -1;
+}
+
+@media (max-width: 46rem) {
+    .tool-grid, .text-fields {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
