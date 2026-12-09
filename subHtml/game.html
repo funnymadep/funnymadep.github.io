@@ -1,119 +1,238 @@
-<!DOCTYPE html>
-<html lang="zh">
+<!doctype html>
+<html lang="zh-CN">
 <head>
-    <meta charset="UTF-8">
-    <title>休闲圣地 - 何帅的主页</title>
-    <link rel="stylesheet" href="./style.css"> <!-- 引入通用样式 -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"> <!-- 引入Font Awesome图标 -->
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="何帅的小游戏收藏，支持按名称、类型和推荐筛选。">
+    <title>休闲圣地 · 何帅的主页</title>
+    <link rel="stylesheet" href="style.css">
     <link rel="icon" href="../picture/game.png" type="image/png">
+    <script src="game.js" defer></script>
 </head>
 <body>
-    <header>
-        <div class="container">
-            <div id="branding">
-                <h1><span class="highlight">何帅的</span> 休闲圣地</h1>
-            </div>
-            <nav>
+    <a href="#main-content" class="skip-link">跳到主要内容</a>
+    <header class="site-header">
+        <div class="container header-inner">
+            <a class="brand" href="../index.html">
+                <span class="brand-mark" aria-hidden="true">✿</span>
+                何帅的主页
+            </a>
+            <nav aria-label="主导航">
                 <ul>
-                    <li><a href="../index.html">主页</a></li>
-                    <li><a href="about.html">关于我</a></li>
-                    <li class="current"><a href="game.html">休闲圣地</a></li>
-                    <li><a href="contact.html">联系方式</a></li>
+                <li><a href="../index.html">主页</a></li>
+                <li><a href="about.html">关于我</a></li>
+                <li><a href="game.html" aria-current="page">休闲圣地</a></li>
+                <li><a href="contact.html">联系方式</a></li>
                 </ul>
             </nav>
         </div>
     </header>
 
-    <main>
-        <section class="section projects">
-            <div class="container">
-                <h2>何帅的休闲圣地</h2>
-                <div class="button-container">
-                    <a href="https://haiyong.site/moyu/kill-the-king.html" class="button">
-                        <img src="https://via.placeholder.com/100" alt="Button Image">
-                        <span>❤杀死国王</span>
-                    </a>
-                    <a href="https://haiyong.site/moyu/dou.html" class="button">
-                        <img src="https://via.placeholder.com/100" alt="Button Image">
-                        <span>吃豆人游戏</span>
-                    </a>
-                    <a href="https://haiyong.site/moyu/fytkzc/" class="button">
-                        <img src="https://via.placeholder.com/100" alt="Button Image">
-                        <span>飞越天空之城</span>
-                    </a>
-                    <a href="https://haiyong.site/moyu/fxyxl/" class="button">
-                        <img src="https://via.placeholder.com/100" alt="Button Image">
-                        <span>❤飞行员训练</span>
-                    </a>
-                    <a href="https://haiyong.site/moyu/ftz/" class="button">
-                        <img src="https://via.placeholder.com/100" alt="Button Image">
-                        <span>❤挑战繁简字</span>
-                    </a>
-                    <a href="https://haiyong.site/moyu/freekick/" class="button">
-                        <img src="https://via.placeholder.com/100" alt="Button Image">
-                        <span>任意球大师</span>
-                    </a>
-                    <a href="https://haiyong.site/moyu/fkqbg/" class="button">
-                        <img src="https://via.placeholder.com/100" alt="Button Image">
-                        <span>❤我来帮老师阅卷</span>
-                    </a>
-                    <a href="https://haiyong.site/moyu/jlh/" class="button">
-                        <img src="https://via.placeholder.com/100" alt="Button Image">
-                        <span>❤鸡你太美</span>
-                    </a>
-                    <a href="https://haiyong.site/moyu/feiyu/" class="button">
-                        <img src="https://via.placeholder.com/100" alt="Button Image">
-                        <span>❤小猪飞飞</span>
-                    </a>
-                    <a href="https://haiyong.site/moyu/fkdfk/" class="button">
-                        <img src="https://via.placeholder.com/100" alt="Button Image">
-                        <span>❤疯狂的方块</span>
-                    </a>
-                    <a href="https://haiyong.site/moyu/feidegenggao/" class="button">
-                        <img src="https://via.placeholder.com/100" alt="Button Image">
-                        <span>我要飞的更高</span>
-                    </a>
-                    <a href="https://haiyong.site/moyu/djz/" class="button">
-                        <img src="https://via.placeholder.com/100" alt="Button Image">
-                        <span>❤打击者</span>
-                    </a>
-                    <a href="https://haiyong.site/moyu/djqgk/" class="button">
-                        <img src="https://via.placeholder.com/100" alt="Button Image">
-                        <span>❤电锯切割狂</span>
-                    </a>
-                    <a href="https://haiyong.site/moyu/diandeng/" class="button">
-                        <img src="https://via.placeholder.com/100" alt="Button Image">
-                        <span>❤最强电灯泡</span>
-                    </a>
-                    <a href="https://haiyong.site/moyu/ai/" class="button">
-                        <img src="https://via.placeholder.com/100" alt="Button Image">
-                        <span>❤消消乐</span>
-                    </a>
-                    <a href="https://haiyong.site/moyu/sgbwz" class="button">
-                        <img src="https://via.placeholder.com/100" alt="Button Image">
-                        <span>❤水果保卫战</span>
-                    </a>
-                    <a href="https://haiyong.site/moyu/dmtjd" class="button">
-                        <img src="https://via.placeholder.com/100" alt="Button Image">
-                        <span>❤地面突击队</span>
-                    </a>
-                    <a href="https://haiyong.site/moyu/wzq" class="button">
-                        <img src="https://via.placeholder.com/100" alt="Button Image">
-                        <span>❤五子棋</span>
-                    </a>
-                    <!-- 你可以复制并修改上面的<a>...</a>代码块来添加更多按钮 -->
-                </div>
+    <main id="main-content" class="container content-main" tabindex="-1">
+        <div class="page-intro">
+            <h1>休闲圣地</h1>
+            <p>挑一款小游戏玩吧。游戏由<a href="https://game.haiyong.site/">海拥</a>提供。</p>
+        </div>
+        <div id="game-filters" class="game-filters" role="search" aria-label="查找小游戏" hidden>
+            <div class="search-field">
+                <label for="game-search">搜索游戏</label>
+                <input type="search" id="game-search" placeholder="输入游戏名或类型" spellcheck="false" aria-controls="game-list">
             </div>
-        </section>
+            <label class="recommended-filter"><input type="checkbox" id="game-recommended" aria-controls="game-list"> 只看推荐</label>
+            <p id="game-count" role="status"></p>
+        </div>
+        <ul id="game-list" class="game-list">
+            <li class="game-item" data-recommended>
+                <a class="game-card" href="https://game.haiyong.site/kill-the-king.html">
+                    <span class="game-art" data-genre="action" aria-hidden="true">🎯</span>
+                    <span class="game-info">
+                        <strong class="game-title">杀死国王</strong>
+                        <span class="game-meta">动作<span class="game-favorite" role="img" aria-label="推荐">♥</span></span>
+                    </span>
+                    <span class="game-arrow" aria-hidden="true">↗</span>
+                </a>
+            </li>
+            <li class="game-item">
+                <a class="game-card" href="https://game.haiyong.site/dou.html">
+                    <span class="game-art" data-genre="arcade" aria-hidden="true">👾</span>
+                    <span class="game-info">
+                        <strong class="game-title">吃豆人游戏</strong>
+                        <span class="game-meta">休闲</span>
+                    </span>
+                    <span class="game-arrow" aria-hidden="true">↗</span>
+                </a>
+            </li>
+            <li class="game-item">
+                <a class="game-card" href="https://game.haiyong.site/fytkzc/">
+                    <span class="game-art" data-genre="flight" aria-hidden="true">🌤️</span>
+                    <span class="game-info">
+                        <strong class="game-title">飞越天空之城</strong>
+                        <span class="game-meta">飞行</span>
+                    </span>
+                    <span class="game-arrow" aria-hidden="true">↗</span>
+                </a>
+            </li>
+            <li class="game-item" data-recommended>
+                <a class="game-card" href="https://game.haiyong.site/fxyxl/">
+                    <span class="game-art" data-genre="flight" aria-hidden="true">✈️</span>
+                    <span class="game-info">
+                        <strong class="game-title">飞行员训练</strong>
+                        <span class="game-meta">飞行<span class="game-favorite" role="img" aria-label="推荐">♥</span></span>
+                    </span>
+                    <span class="game-arrow" aria-hidden="true">↗</span>
+                </a>
+            </li>
+            <li class="game-item" data-recommended>
+                <a class="game-card" href="https://game.haiyong.site/ftz/">
+                    <span class="game-art" data-genre="puzzle" aria-hidden="true">✏️</span>
+                    <span class="game-info">
+                        <strong class="game-title">挑战繁简字</strong>
+                        <span class="game-meta">益智<span class="game-favorite" role="img" aria-label="推荐">♥</span></span>
+                    </span>
+                    <span class="game-arrow" aria-hidden="true">↗</span>
+                </a>
+            </li>
+            <li class="game-item">
+                <a class="game-card" href="https://game.haiyong.site/freekick/">
+                    <span class="game-art" data-genre="arcade" aria-hidden="true">⚽</span>
+                    <span class="game-info">
+                        <strong class="game-title">任意球大师</strong>
+                        <span class="game-meta">休闲</span>
+                    </span>
+                    <span class="game-arrow" aria-hidden="true">↗</span>
+                </a>
+            </li>
+            <li class="game-item" data-recommended>
+                <a class="game-card" href="https://game.haiyong.site/fkqbg/">
+                    <span class="game-art" data-genre="puzzle" aria-hidden="true">📝</span>
+                    <span class="game-info">
+                        <strong class="game-title">我来帮老师阅卷</strong>
+                        <span class="game-meta">益智<span class="game-favorite" role="img" aria-label="推荐">♥</span></span>
+                    </span>
+                    <span class="game-arrow" aria-hidden="true">↗</span>
+                </a>
+            </li>
+            <li class="game-item" data-recommended>
+                <a class="game-card" href="https://game.haiyong.site/jlh/">
+                    <span class="game-art" data-genre="arcade" aria-hidden="true">🐔</span>
+                    <span class="game-info">
+                        <strong class="game-title">鸡你太美</strong>
+                        <span class="game-meta">休闲<span class="game-favorite" role="img" aria-label="推荐">♥</span></span>
+                    </span>
+                    <span class="game-arrow" aria-hidden="true">↗</span>
+                </a>
+            </li>
+            <li class="game-item" data-recommended>
+                <a class="game-card" href="https://game.haiyong.site/feiyu/">
+                    <span class="game-art" data-genre="flight" aria-hidden="true">🐷</span>
+                    <span class="game-info">
+                        <strong class="game-title">小猪飞飞</strong>
+                        <span class="game-meta">飞行<span class="game-favorite" role="img" aria-label="推荐">♥</span></span>
+                    </span>
+                    <span class="game-arrow" aria-hidden="true">↗</span>
+                </a>
+            </li>
+            <li class="game-item" data-recommended>
+                <a class="game-card" href="https://game.haiyong.site/fkdfk/">
+                    <span class="game-art" data-genre="arcade" aria-hidden="true">🧱</span>
+                    <span class="game-info">
+                        <strong class="game-title">疯狂的方块</strong>
+                        <span class="game-meta">休闲<span class="game-favorite" role="img" aria-label="推荐">♥</span></span>
+                    </span>
+                    <span class="game-arrow" aria-hidden="true">↗</span>
+                </a>
+            </li>
+            <li class="game-item">
+                <a class="game-card" href="https://game.haiyong.site/feidegenggao/">
+                    <span class="game-art" data-genre="flight" aria-hidden="true">🚀</span>
+                    <span class="game-info">
+                        <strong class="game-title">我要飞的更高</strong>
+                        <span class="game-meta">飞行</span>
+                    </span>
+                    <span class="game-arrow" aria-hidden="true">↗</span>
+                </a>
+            </li>
+            <li class="game-item" data-recommended>
+                <a class="game-card" href="https://game.haiyong.site/djz/">
+                    <span class="game-art" data-genre="action" aria-hidden="true">🛩️</span>
+                    <span class="game-info">
+                        <strong class="game-title">打击者</strong>
+                        <span class="game-meta">动作<span class="game-favorite" role="img" aria-label="推荐">♥</span></span>
+                    </span>
+                    <span class="game-arrow" aria-hidden="true">↗</span>
+                </a>
+            </li>
+            <li class="game-item" data-recommended>
+                <a class="game-card" href="https://game.haiyong.site/djqgk/">
+                    <span class="game-art" data-genre="action" aria-hidden="true">🪵</span>
+                    <span class="game-info">
+                        <strong class="game-title">电锯切割狂</strong>
+                        <span class="game-meta">动作<span class="game-favorite" role="img" aria-label="推荐">♥</span></span>
+                    </span>
+                    <span class="game-arrow" aria-hidden="true">↗</span>
+                </a>
+            </li>
+            <li class="game-item" data-recommended>
+                <a class="game-card" href="https://game.haiyong.site/diandeng/">
+                    <span class="game-art" data-genre="arcade" aria-hidden="true">💡</span>
+                    <span class="game-info">
+                        <strong class="game-title">最强电灯泡</strong>
+                        <span class="game-meta">休闲<span class="game-favorite" role="img" aria-label="推荐">♥</span></span>
+                    </span>
+                    <span class="game-arrow" aria-hidden="true">↗</span>
+                </a>
+            </li>
+            <li class="game-item" data-recommended>
+                <a class="game-card" href="https://game.haiyong.site/ai/">
+                    <span class="game-art" data-genre="puzzle" aria-hidden="true">💎</span>
+                    <span class="game-info">
+                        <strong class="game-title">消消乐</strong>
+                        <span class="game-meta">益智<span class="game-favorite" role="img" aria-label="推荐">♥</span></span>
+                    </span>
+                    <span class="game-arrow" aria-hidden="true">↗</span>
+                </a>
+            </li>
+            <li class="game-item" data-recommended>
+                <a class="game-card" href="https://game.haiyong.site/sgbwz/">
+                    <span class="game-art" data-genre="action" aria-hidden="true">🍉</span>
+                    <span class="game-info">
+                        <strong class="game-title">水果保卫战</strong>
+                        <span class="game-meta">动作<span class="game-favorite" role="img" aria-label="推荐">♥</span></span>
+                    </span>
+                    <span class="game-arrow" aria-hidden="true">↗</span>
+                </a>
+            </li>
+            <li class="game-item" data-recommended>
+                <a class="game-card" href="https://game.haiyong.site/dmtjd/">
+                    <span class="game-art" data-genre="action" aria-hidden="true">🏕️</span>
+                    <span class="game-info">
+                        <strong class="game-title">地面突击队</strong>
+                        <span class="game-meta">动作<span class="game-favorite" role="img" aria-label="推荐">♥</span></span>
+                    </span>
+                    <span class="game-arrow" aria-hidden="true">↗</span>
+                </a>
+            </li>
+            <li class="game-item" data-recommended>
+                <a class="game-card" href="https://game.haiyong.site/wzq/">
+                    <span class="game-art" data-genre="puzzle" aria-hidden="true">⚫</span>
+                    <span class="game-info">
+                        <strong class="game-title">五子棋</strong>
+                        <span class="game-meta">益智<span class="game-favorite" role="img" aria-label="推荐">♥</span></span>
+                    </span>
+                    <span class="game-arrow" aria-hidden="true">↗</span>
+                </a>
+            </li>
+        </ul>
+        <div id="game-empty" class="empty-state panel" hidden>
+            <p>没有找到匹配的游戏。</p>
+            <button type="button" id="game-reset" class="button button-secondary">清除筛选</button>
+        </div>
     </main>
 
-    <div class="back-to-home">
-        <a href="../index.html"><i class="fas fa-home"></i> 返回主页</a>
-    </div>
-
-    <footer>
-        <div class="container">
-            <p>版权所有 © 2024 何帅</p>
+    <footer class="site-footer">
+        <div class="container footer-inner">
+            <small>© 2024 何帅</small>
+            <a href="../index.html">返回主页 <span aria-hidden="true">↗</span></a>
         </div>
     </footer>
 </body>
