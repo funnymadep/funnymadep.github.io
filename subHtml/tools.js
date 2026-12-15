@@ -3,14 +3,25 @@
 async function copyToolValue(field, status) {
     if (!field.value) return;
 
+    const value = field.value;
     try {
-        await navigator.clipboard.writeText(field.value);
-        status.textContent = '已复制。';
+        await navigator.clipboard.writeText(value);
+        if (field.value === value) status.textContent = '已复制。';
     } catch {
+        if (field.value !== value) return;
         field.focus();
         field.select();
         status.textContent = '已选中，请手动复制。';
     }
+}
+
+function downloadText(value, filename) {
+    const link = document.createElement('a');
+    const url = URL.createObjectURL(new Blob([value], { type: 'text/plain;charset=utf-8' }));
+    link.href = url;
+    link.download = filename;
+    link.click();
+    window.setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
 
 function setupNotes() {
@@ -50,14 +61,7 @@ function setupNotes() {
         status.textContent = savedNote ? '已同步当前浏览器中的便签。' : '输入后自动保存到当前浏览器。';
     });
 
-    download.addEventListener('click', () => {
-        const link = document.createElement('a');
-        const url = URL.createObjectURL(new Blob([note.value], { type: 'text/plain;charset=utf-8' }));
-        link.href = url;
-        link.download = '便签.txt';
-        link.click();
-        window.setTimeout(() => URL.revokeObjectURL(url), 1000);
-    });
+    download.addEventListener('click', () => downloadText(note.value, '便签.txt'));
 }
 
 function setupTimer() {
@@ -231,6 +235,9 @@ function setupConverter() {
         let converted = amount * scale;
         if (category.value === 'temperature' && from.value !== to.value) {
             converted = (amount - temperatureOffsets[from.value]) * scale + temperatureOffsets[to.value];
+            // Subtracting temperature offsets can leave a floating-point residue at zero.
+            const tolerance = Number.EPSILON * Math.abs(temperatureOffsets[to.value]) * 2;
+            if (Math.abs(converted) <= tolerance) converted = 0;
         }
         if (!Number.isFinite(converted)) {
             result.textContent = '结果超出可显示范围';
@@ -253,6 +260,10 @@ function setupConverter() {
     value.addEventListener('input', updateResult);
     from.addEventListener('change', updateResult);
     to.addEventListener('change', updateResult);
+    document.querySelector('#unit-swap').addEventListener('click', () => {
+        [from.value, to.value] = [to.value, from.value];
+        updateResult();
+    });
     updateUnits();
 }
 
@@ -314,37 +325,216 @@ function setupPasswords() {
     copy.addEventListener('click', () => copyToolValue(output, status));
 }
 
+const lineBreak = /\r\n|[\n\r\u0085\u2028\u2029]/u;
+const horizontalWhitespace = /[\t\p{Zs}\uFEFF]+/gu;
+const graphemes = Intl.Segmenter ? new Intl.Segmenter('zh-CN', { granularity: 'grapheme' }) : null;
+
+function textStats(text) {
+    const lines = text ? text.split(lineBreak) : [];
+    let count = 0;
+    let spaces = 0;
+    for (const line of lines) {
+        // Plain ASCII and common Chinese text need no grapheme segmentation.
+        if (/^[\x20-\x7E\u4E00-\u9FFF\t]*$/.test(line)) {
+            count += line.length;
+            spaces += line.length - line.replace(/[ \t]/g, '').length;
+        } else {
+            const characters = graphemes ? graphemes.segment(line) : line;
+            for (const character of characters) {
+                count += 1;
+                const segment = graphemes ? character.segment : character;
+                if (!segment.trim()) spaces += 1;
+            }
+        }
+    }
+    return `${count} 个字符 · 不含空白 ${count - spaces} · ${lines.length} 行`;
+}
+
+function changeCase(text, mode) {
+    switch (mode) {
+        case 'upper': return text.toUpperCase();
+        case 'lower': return text.toLowerCase();
+        case 'title':
+            return text.toLowerCase().replace(/\p{Cased}[\p{Cased}\p{M}'’]*/gu, (word) =>
+                word.replace(/^\p{Cased}/u, (initial) => initial.toUpperCase()));
+        case 'swap':
+            return text.replace(/\p{Cased}/gu, (letter) =>
+                letter === letter.toUpperCase() ? letter.toLowerCase() : letter.toUpperCase());
+        default: return text;
+    }
+}
+
 function setupTextTools() {
     const input = document.querySelector('#text-input');
     const output = document.querySelector('#text-output');
-    const count = document.querySelector('#text-count');
-    const trim = document.querySelector('#text-trim');
+    const originalCount = document.querySelector('#text-count');
+    const outputCount = document.querySelector('#text-output-count');
+    const options = document.querySelector('#text-options');
     const blank = document.querySelector('#text-blank');
     const unique = document.querySelector('#text-unique');
+    const reverse = document.querySelector('#text-reverse');
+    const join = document.querySelector('#text-join');
+    const find = document.querySelector('#text-find');
+    const replacement = document.querySelector('#text-with');
+    const matches = document.querySelector('#text-matches');
     const copy = document.querySelector('#text-copy');
+    const download = document.querySelector('#text-download');
     const status = document.querySelector('#text-status');
-    const segmenter = Intl.Segmenter ? new Intl.Segmenter('zh-CN') : null;
 
     function updateText() {
-        let characters = 0;
-        for (const character of segmenter ? segmenter.segment(input.value) : input.value) {
-            characters += 1;
+        const source = input.value;
+        let text = source;
+        matches.textContent = '';
+        if (find.value) {
+            const parts = source.split(find.value);
+            matches.textContent = '匹配 ' + (parts.length - 1) + ' 处';
+            text = parts.join(replacement.value);
         }
-        const lines = input.value ? input.value.split('\n') : [];
-        count.textContent = `${characters} 个字符 · ${lines.length} 行`;
 
-        let cleaned = trim.checked ? lines.map((line) => line.trim()) : lines;
-        if (blank.checked) cleaned = cleaned.filter((line) => line.trim() !== '');
-        if (unique.checked) cleaned = [...new Set(cleaned)];
-        output.value = cleaned.join('\n');
-        copy.disabled = !output.value;
-        status.textContent = '';
+        text = changeCase(text, options.elements.letterCase.value);
+        const spaces = options.elements.spaces.value;
+        if (spaces === 'remove' || spaces === 'collapse') {
+            text = text.replace(horizontalWhitespace, spaces === 'remove' ? '' : ' ');
+        }
+
+        if (spaces === 'trim' || blank.checked || unique.checked || reverse.checked || join.checked) {
+            let lines = text.split(lineBreak);
+            if (spaces === 'trim') lines = lines.map((line) => line.trim());
+            if (blank.checked) lines = lines.filter((line) => line.trim());
+            if (unique.checked) lines = [...new Set(lines)];
+            if (reverse.checked) lines.reverse();
+            text = lines.join(join.checked ? '' : '\n');
+        }
+
+        output.value = text;
+        outputCount.textContent = text === source ? originalCount.textContent : textStats(text);
+        copy.disabled = !text;
+        download.disabled = !text;
+        status.textContent = source && !text ? '处理结果为空。' : '';
     }
 
-    input.addEventListener('input', updateText);
-    document.querySelector('#text-options').addEventListener('change', updateText);
+    function updateSource() {
+        originalCount.textContent = textStats(input.value);
+        updateText();
+    }
+
+    input.addEventListener('input', updateSource);
+    options.addEventListener('input', updateText);
+    options.addEventListener('submit', (event) => event.preventDefault());
+    document.querySelector('#text-reset').addEventListener('click', () => {
+        options.reset();
+        updateText();
+    });
     copy.addEventListener('click', () => copyToolValue(output, status));
-    updateText();
+    download.addEventListener('click', () => downloadText(output.value, '处理结果.txt'));
+    window.addEventListener('pageshow', updateSource);
+    updateSource();
+}
+
+function setupDates() {
+    const start = document.querySelector('#date-start');
+    const end = document.querySelector('#date-end');
+    const offset = document.querySelector('#date-offset');
+    const difference = document.querySelector('#date-difference');
+    const shifted = document.querySelector('#date-shifted');
+    const day = 86400000;
+    const dateLabel = new Intl.DateTimeFormat('zh-CN', { dateStyle: 'full', timeZone: 'UTC' });
+
+    function updateDates() {
+        // Date inputs represent calendar dates at UTC midnight, including across DST changes.
+        const days = (end.valueAsNumber - start.valueAsNumber) / day;
+        difference.textContent = Number.isFinite(days) && start.validity.valid && end.validity.valid
+            ? '相差 ' + Math.abs(days) + ' 天'
+            : '请选择有效的起止日期';
+        const target = new Date(start.valueAsNumber + offset.valueAsNumber * day);
+        if (!start.value || !start.validity.valid || !Number.isInteger(offset.valueAsNumber)) {
+            shifted.textContent = '请选择起始日期并输入整数天数';
+        } else if (!(target.getUTCFullYear() >= 1 && target.getUTCFullYear() <= 9999)) {
+            shifted.textContent = '日期超出范围';
+        } else {
+            shifted.textContent = dateLabel.format(target);
+        }
+    }
+
+    start.value = localDateTime(new Date()).slice(0, 10);
+    end.valueAsNumber = start.valueAsNumber + 7 * day;
+    for (const field of [start, end, offset]) field.addEventListener('input', updateDates);
+    updateDates();
+}
+
+function localDateTime(date) {
+    const local = new Date(date.getTime() - date.getTimezoneOffset() * 60000);
+    return local.toISOString().slice(0, -1);
+}
+
+function setupTimestamp() {
+    const stamp = document.querySelector('#unix-value');
+    const unit = document.querySelector('#unix-unit');
+    const local = document.querySelector('#local-time');
+    const status = document.querySelector('#unix-status');
+    const copy = document.querySelector('#unix-copy');
+    document.querySelector('#local-zone').textContent = Intl.DateTimeFormat().resolvedOptions().timeZone;
+
+    let instant;
+
+    function setInstant(date, error = '') {
+        instant = date;
+        status.textContent = error;
+        copy.disabled = !date;
+    }
+
+    function showStamp() {
+        stamp.value = String(instant.getTime() / Number(unit.value));
+    }
+
+    function fromStamp() {
+        const value = stamp.value.trim();
+        const seconds = unit.value === '1000';
+        const pattern = seconds ? /^-?\d+(?:\.\d{1,3})?$/ : /^-?\d+$/;
+        const date = new Date(Math.round(Number(value) * Number(unit.value)));
+        if (!pattern.test(value)) {
+            local.value = '';
+            setInstant(null, seconds ? '请输入秒数，最多三位小数。' : '请输入整数毫秒。');
+        } else if (!(date.getFullYear() >= 1 && date.getFullYear() <= 9999)) {
+            local.value = '';
+            setInstant(null, '时间超出范围。');
+        } else {
+            local.value = localDateTime(date);
+            setInstant(date);
+        }
+    }
+
+    function fromLocal() {
+        const date = new Date(local.value);
+        // Reject nonexistent local times during a daylight-saving jump.
+        if (!local.value || !local.validity.valid || !Number.isFinite(date.getTime())
+            || Date.parse(localDateTime(date) + 'Z') !== local.valueAsNumber) {
+            stamp.value = '';
+            setInstant(null, '请选择有效的本地时间。');
+            return;
+        }
+        setInstant(date);
+        showStamp();
+    }
+
+    function now() {
+        stamp.value = String(Math.floor(Date.now() / Number(unit.value)));
+        fromStamp();
+    }
+
+    stamp.addEventListener('input', fromStamp);
+    local.addEventListener('input', fromLocal);
+    unit.addEventListener('change', () => {
+        if (instant) {
+            showStamp();
+            status.textContent = '';
+        } else {
+            fromStamp();
+        }
+    });
+    document.querySelector('#unix-now').addEventListener('click', now);
+    copy.addEventListener('click', () => copyToolValue(stamp, status));
+    now();
 }
 
 setupNotes();
@@ -352,4 +542,6 @@ setupTimer();
 setupConverter();
 setupPasswords();
 setupTextTools();
+setupDates();
+setupTimestamp();
 document.querySelector('#toolbox').hidden = false;

@@ -3,7 +3,7 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="何帅的实用工具箱，提供便签、倒计时、单位换算、文本整理和密码生成。">
+    <meta name="description" content="何帅的实用工具箱，提供文本处理、日期计算、时间戳转换、便签、倒计时、单位换算和密码生成。">
     <title>工具箱 · 何帅的主页</title>
     <link rel="stylesheet" href="style.css">
     <link rel="stylesheet" href="tools.css">
@@ -38,13 +38,118 @@
         <noscript><p>请启用 JavaScript 使用工具箱。</p></noscript>
         <div id="toolbox" hidden>
             <nav class="tool-jump" aria-label="工具导航">
+                <a href="#text-tools">文本处理</a>
+                <a href="#dates">日期计算</a>
+                <a href="#timestamp">时间戳转换</a>
                 <a href="#notes">随手便签</a>
                 <a href="#timer">倒计时</a>
                 <a href="#converter">单位换算</a>
                 <a href="#passwords">密码生成</a>
-                <a href="#text-tools">文本处理</a>
             </nav>
             <div class="tool-grid">
+                <section id="text-tools" class="panel tool-panel text-panel" tabindex="-1" aria-labelledby="text-title">
+                    <div class="text-header">
+                        <h2 id="text-title"><span class="tool-mark text-mark" aria-hidden="true">Aa</span> 文本处理</h2>
+                        <button type="button" id="text-reset" class="link-button">重置选项</button>
+                    </div>
+                    <div class="tool-row text-fields">
+                        <div>
+                            <label for="text-input">原文</label>
+                            <textarea id="text-input" rows="6" spellcheck="false" placeholder="输入或粘贴文本，选择下方的处理方式"></textarea>
+                            <p id="text-count" class="tool-status"></p>
+                        </div>
+                        <div>
+                            <label for="text-output">处理结果</label>
+                            <textarea id="text-output" rows="6" spellcheck="false" readonly placeholder="处理结果会实时显示在这里"></textarea>
+                            <p id="text-output-count" class="tool-status"></p>
+                        </div>
+                    </div>
+                    <form id="text-options" class="tool-form" autocomplete="off">
+                        <fieldset class="text-choices">
+                            <legend>大小写</legend>
+                            <label><input type="radio" name="letterCase" value="keep" checked>原样</label>
+                            <label><input type="radio" name="letterCase" value="upper">全部大写</label>
+                            <label><input type="radio" name="letterCase" value="lower">全部小写</label>
+                            <label><input type="radio" name="letterCase" value="title">单词首字母大写</label>
+                            <label><input type="radio" name="letterCase" value="swap">大小写互换</label>
+                        </fieldset>
+                        <fieldset class="text-choices">
+                            <legend>空格</legend>
+                            <label><input type="radio" name="spaces" value="keep" checked>保留</label>
+                            <label><input type="radio" name="spaces" value="trim" id="text-trim">去掉每行首尾空白</label>
+                            <label><input type="radio" name="spaces" value="collapse">合并连续空格</label>
+                            <label><input type="radio" name="spaces" value="remove">去掉全部空格</label>
+                        </fieldset>
+                        <fieldset class="text-choices">
+                            <legend>行处理</legend>
+                            <label class="tool-check"><input type="checkbox" id="text-blank"> 删除空行</label>
+                            <label class="tool-check"><input type="checkbox" id="text-unique"> 删除重复行</label>
+                            <label class="tool-check"><input type="checkbox" id="text-reverse"> 反转行序</label>
+                            <label class="tool-check"><input type="checkbox" id="text-join"> 去掉换行</label>
+                        </fieldset>
+                        <details id="text-replace">
+                            <summary>查找替换 <span class="tool-status" id="text-matches"></span></summary>
+                            <div class="tool-row">
+                                <div>
+                                    <label for="text-find">查找原文（区分大小写）</label>
+                                    <input type="text" id="text-find">
+                                </div>
+                                <div>
+                                    <label for="text-with">替换为（留空即删除）</label>
+                                    <input type="text" id="text-with">
+                                </div>
+                            </div>
+                        </details>
+                    </form>
+                    <div class="tool-actions">
+                        <button type="button" id="text-copy" class="button button-primary" disabled>复制结果</button>
+                        <button type="button" id="text-download" class="button button-secondary" disabled>下载 TXT</button>
+                        <p id="text-status" class="tool-status" role="status"></p>
+                    </div>
+                </section>
+
+                <section id="dates" class="panel tool-panel" tabindex="-1" aria-labelledby="date-title">
+                    <h2 id="date-title"><span class="tool-mark" aria-hidden="true">日</span> 日期计算</h2>
+                    <div class="tool-row">
+                        <div>
+                            <label for="date-start">起始日期</label>
+                            <input id="date-start" type="date" min="0001-01-01" max="9999-12-31">
+                        </div>
+                        <div>
+                            <label for="date-end">结束日期</label>
+                            <input id="date-end" type="date" min="0001-01-01" max="9999-12-31">
+                        </div>
+                    </div>
+                    <p class="unit-result"><output id="date-difference" for="date-start date-end"></output></p>
+                    <label for="date-offset">从起始日期加减天数（负数往前推）</label>
+                    <input id="date-offset" type="number" step="1" value="7">
+                    <p class="unit-result"><output id="date-shifted" for="date-start date-offset"></output></p>
+                </section>
+
+                <section id="timestamp" class="panel tool-panel" tabindex="-1" aria-labelledby="timestamp-title">
+                    <h2 id="timestamp-title"><span class="tool-mark unit-mark" aria-hidden="true">◴</span> 时间戳转换</h2>
+                    <div class="tool-row">
+                        <div>
+                            <label for="unix-value">Unix 时间戳</label>
+                            <input id="unix-value" type="text" inputmode="decimal" autocomplete="off">
+                        </div>
+                        <div>
+                            <label for="unix-unit">单位</label>
+                            <select id="unix-unit">
+                                <option value="1000">秒</option>
+                                <option value="1">毫秒</option>
+                            </select>
+                        </div>
+                    </div>
+                    <label for="local-time">本地时间 <span id="local-zone" class="tool-status"></span></label>
+                    <input id="local-time" type="datetime-local" step="0.001" min="0001-01-01T00:00" max="9999-12-31T23:59:59.999">
+                    <div class="tool-actions">
+                        <button id="unix-now" type="button" class="button button-secondary">当前时间</button>
+                        <button id="unix-copy" type="button" class="button button-secondary">复制时间戳</button>
+                        <p id="unix-status" class="tool-status" role="status"></p>
+                    </div>
+                </section>
+
                 <section id="notes" class="panel tool-panel" tabindex="-1" aria-labelledby="notes-title">
                     <h2 id="notes-title"><span class="tool-mark note-mark" aria-hidden="true">✎</span> 随手便签</h2>
                     <label for="note">记点什么</label>
@@ -105,6 +210,7 @@
                             <select id="unit-to"></select>
                         </div>
                     </div>
+                    <button type="button" id="unit-swap" class="link-button">交换单位 ⇄</button>
                     <p class="unit-result"><span>换算结果</span> <output id="unit-result" for="unit-value unit-from unit-to"></output></p>
                 </section>
 
@@ -128,31 +234,6 @@
                             <p id="password-status" class="tool-status" role="status"></p>
                         </div>
                     </form>
-                </section>
-
-                <section id="text-tools" class="panel tool-panel text-panel" tabindex="-1" aria-labelledby="text-title">
-                    <h2 id="text-title"><span class="tool-mark text-mark" aria-hidden="true">Aa</span> 文本处理</h2>
-                    <div class="tool-row text-fields">
-                        <div>
-                            <label for="text-input">原文</label>
-                            <textarea id="text-input" rows="5" placeholder="在这里输入或粘贴文本"></textarea>
-                            <p id="text-count" class="tool-status">0 个字符 · 0 行</p>
-                        </div>
-                        <div>
-                            <label for="text-output">整理结果</label>
-                            <textarea id="text-output" rows="5" readonly></textarea>
-                            <div class="tool-actions">
-                                <button type="button" id="text-copy" class="button button-secondary" disabled>复制结果</button>
-                                <p id="text-status" class="tool-status" role="status"></p>
-                            </div>
-                        </div>
-                    </div>
-                    <fieldset id="text-options" class="tool-options">
-                        <legend>整理方式</legend>
-                        <label class="tool-check"><input type="checkbox" id="text-trim" checked> 去掉每行首尾空白</label>
-                        <label class="tool-check"><input type="checkbox" id="text-blank" checked> 删除空行</label>
-                        <label class="tool-check"><input type="checkbox" id="text-unique"> 删除重复行</label>
-                    </fieldset>
                 </section>
             </div>
         </div>
